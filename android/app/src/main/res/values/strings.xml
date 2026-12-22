@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CeriaEdu</string>
+    <string name="title_activity_main">CeriaEdu</string>
+    <string name="package_name">com.ceriaedu.app</string>
+    <string name="custom_url_scheme">com.ceriaedu.app</string>
+</resources>

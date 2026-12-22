@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Fredoka', 'Nunito', ui-rounded, system-ui, sans-serif;
+  --font-sans: 'Nunito', ui-rounded, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #FFF9F0;
+    color: #1E293B;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+@keyframes shake-gentle {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.82); opacity: 0; }
+  70% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes celebrate-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-10px) scale(1.05); }
+  70% { transform: translateY(-3px) scale(1.02); }
+}
+
+@keyframes confetti-drop {
+  0% {
+    transform: translateY(-12px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(220px) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+.animate-shake {
+  animation: shake-gentle 0.36s ease-in-out;
+}
+
+.animate-pop {
+  animation: pop-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-celebrate {
+  animation: celebrate-bounce 0.55s ease-out;
+}
+
+.tactile-btn {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.tactile-btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
