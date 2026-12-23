@@ -138,6 +138,13 @@ export const EDU_OBJECTS: Record<IllustrationId, EduObject> = {
     hint: 'Buah merah renyah dan manis',
     accentBg: 'bg-rose-50',
   },
+  mangga: {
+    id: 'mangga',
+    name: 'Mangga',
+    category: 'buah',
+    hint: 'Buah tropis manis berkulit hijau kekuningan',
+    accentBg: 'bg-amber-50',
+  },
   pisang: {
     id: 'pisang',
     name: 'Pisang',

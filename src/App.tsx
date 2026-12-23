@@ -4,10 +4,11 @@ import { LevelRoadmapScreen } from './components/LevelRoadmapScreen'
 import { AnimalSoundGame } from './games/AnimalSoundGame'
 import { CategorySortingGame } from './games/CategorySortingGame'
 import { CountingBasketGame } from './games/CountingBasketGame'
+import { LineMatchGame } from './games/LineMatchGame'
 import { MemoryMatchGame } from './games/MemoryMatchGame'
 import { PatternSequenceGame } from './games/PatternSequenceGame'
 import { WordBuilderGame } from './games/WordBuilderGame'
-import { MAX_LEVEL, type GameId, type UserProgress } from './types/game'
+import { getMaxLevel, type GameId, type UserProgress } from './types/game'
 import { playPop, setSoundEnabled } from './utils/sound'
 import { loadProgress, recordLevelCompletion, saveProgress } from './utils/storage'
 
@@ -39,7 +40,7 @@ export function App() {
   }
 
   const handleNextLevel = (gameId: GameId, currentLevel: number) => {
-    if (currentLevel >= MAX_LEVEL) {
+    if (currentLevel >= getMaxLevel(gameId)) {
       setScreen({ view: 'roadmap', gameId })
       return
     }
@@ -83,6 +84,8 @@ export function App() {
         return <MemoryMatchGame {...sharedProps} />
       case 'lengkapi-pola':
         return <PatternSequenceGame {...sharedProps} />
+      case 'tarik-garis':
+        return <LineMatchGame {...sharedProps} />
     }
   }
 

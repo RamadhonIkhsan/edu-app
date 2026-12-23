@@ -5,6 +5,7 @@ import { playPop } from '../utils/sound'
 interface RoundCompleteModalProps {
   gameTitle: string
   level: number
+  maxLevel?: number
   starsEarned: number
   onNextLevel: () => void
   onReplay: () => void
@@ -14,12 +15,13 @@ interface RoundCompleteModalProps {
 export function RoundCompleteModal({
   gameTitle,
   level,
+  maxLevel = MAX_LEVEL,
   starsEarned,
   onNextLevel,
   onReplay,
   onRoadmap,
 }: RoundCompleteModalProps) {
-  const hasNext = level < MAX_LEVEL
+  const hasNext = level < maxLevel
 
   return (
     <div
@@ -37,7 +39,7 @@ export function RoundCompleteModal({
           id="round-complete-title"
           className="font-display text-2xl font-bold text-slate-800"
         >
-          {hasNext ? `Level ${level} Selesai!` : 'Selamat! Semua 50 Level Tamat!'}
+          {hasNext ? `Level ${level} Selesai!` : `Selamat! Semua ${maxLevel} Level Tamat!`}
         </h2>
         <p className="mt-1 text-sm font-semibold text-stone-600">
           Kamu hebat di <span className="text-slate-800">{gameTitle}</span>.

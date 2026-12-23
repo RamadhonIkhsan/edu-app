@@ -1,47 +1,47 @@
-# CeriaEdu — Kumpulan Game Edukasi Mobile (APK)
+# CeriaEdu — Kumpulan Game Edukasi Mobile (PWA & APK)
 
-Aplikasi game edukasi anak berbasis **React + Vite + Tailwind CSS + Capacitor Android** yang dapat dijalankan di browser maupun dibungkus menjadi file **APK Android**.
+Aplikasi game edukasi anak berbasis **React + Vite + Tailwind CSS + PWA + Capacitor Android** yang dapat di-deploy gratis di **Netlify / Vercel / Cloudflare Pages** dan langsung di-install di HP (Android & iOS) serta dimainkan **offline**.
 
-## Fitur Utama
+## 7 Game Edukasi Interaktif
 
-- **Multi-Level (`Mudah`, `Sedang`, `Sulit`)**: menyesuaikan panjang kata, huruf pengecoh, operasi hitung, serta jumlah kategori.
-- **3 Game Edukasi Interaktif (Drag & Drop + Tap-to-Place)**:
-  1. **Susun Huruf**: menyusun kartu huruf sesuai ilustrasi hewan/tumbuhan/buah di sebelahnya, dilengkapi suara pelafalan Bahasa Indonesia dan tombol bantuan.
-  2. **Hitung Buah**: menarik buah ke keranjang sesuai target angka, penjumlahan, atau pengurangan.
-  3. **Kelompokkan!**: mengelompokkan objek ke kategori yang sesuai (Hewan vs Tumbuhan, Hewan Darat vs Air, Buah vs Sayur, hingga 3 kategori).
-- **24 Ilustrasi SVG Kustom** untuk hewan, tumbuhan, buah, dan sayur.
-- **Efek Suara Web Audio + Pelafalan Bahasa Indonesia** dengan tombol mute.
-- **Penyimpanan Progres Bintang** otomatis menggunakan `localStorage`.
+1. **Susun Huruf** (Level 1–50): Drag & drop kartu huruf membentuk nama hewan/tumbuhan/buah di sebelahnya.
+2. **Hitung Buah** (Level 1–50): Tarik buah ke keranjang sesuai target angka, penjumlahan, hingga pengurangan.
+3. **Kelompokkan!** (Level 1–50): Kelompokkan objek ke 2–3 kategori yang tepat.
+4. **Tebak Suara Hewan** (Level 1–50): Dengarkan suara hewan akustik lalu pilih gambar yang cocok.
+5. **Cocokkan Pasangan** (Level 1–50): Permainan kartu memori gambar ↔ gambar dan gambar ↔ kata.
+6. **Lengkapi Pola** (Level 1–50): Lengkapi urutan pola logika visual.
+7. **Tarik Garis** (Level 1–10): Matching Count (angka ↔ jumlah bentuk), Matching Shadow (gambar ↔ bayangan hitam pekat), dan Campuran.
 
-## Menjalankan di Browser (Preview & Pengembangan)
+## Cara Deploy Gratis ke Netlify (PWA Installable di HP)
+
+### Opsi A: Drag & Drop Langsung (Tercepat, 1 Menit)
+1. Jalankan build:
+   ```bash
+   npm install
+   npm run build
+   ```
+2. Buka https://app.netlify.com/drop dan seret folder `dist/` ke halaman tersebut.
+3. Buka URL HTTPS hasil deploy di Chrome HP Android (atau Safari iPhone).
+
+### Opsi B: Hubungkan Repository Git (Auto-Deploy)
+File `netlify.toml` sudah disiapkan otomatis (`npm run build` → `dist`, header Service Worker & Manifest, dan SPA redirect). Cukup push ke GitHub lalu pilih **Add new site → Import an existing project** di Netlify.
+
+### Cara Install ke Layar Utama HP
+- **Android (Chrome / Edge)**: Ketuk tombol **Install** pada banner *Install CeriaEdu di HP* di layar Home (atau menu titik tiga `⋮` → **Install app / Tambah ke Layar Utama**).
+- **iPhone / iPad (Safari)**: Ketuk tombol **Bagikan (Share)** → **Tambah ke Layar Utama (Add to Home Screen)**.
+- Setelah ter-install, aplikasi berjalan layar penuh (*standalone*) dan seluruh game dapat dimainkan **offline**.
+
+## Menjalankan Lokal
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Cara Build Menjadi Android APK
+## Build APK Android (Opsional via Capacitor)
 
-### 1. Siapkan Project Android (Capacitor)
 ```bash
-npm run build
-npx cap add android
-npx cap sync android
+npm run build:android
+npx cap open android
 ```
-
-### 2. Compile APK di Android Studio (Lokal)
-1. Install **Android Studio** (termasuk Android SDK & JDK 17/21).
-2. Jalankan:
-   ```bash
-   npx cap open android
-   ```
-3. Di Android Studio, pilih menu **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
-4. File `.apk` hasil build akan berada di:
-   `android/app/build/outputs/apk/debug/app-debug.apk`
-
-### 3. Alternatif Tanpa Android Studio (CLI Gradle)
-Jika JDK dan Android SDK sudah terpasang di environment:
-```bash
-cd android
-.\gradlew.bat assembleDebug
-```
+Lalu pilih **Build → Build Bundle(s) / APK(s) → Build APK(s)** di Android Studio.

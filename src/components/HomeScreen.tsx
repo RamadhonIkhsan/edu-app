@@ -1,7 +1,8 @@
 import { Map, Star, Volume2, VolumeX } from 'lucide-react'
-import { MAX_LEVEL, type GameId, type IllustrationId, type UserProgress } from '../types/game'
+import { getMaxLevel, type GameId, type IllustrationId, type UserProgress } from '../types/game'
 import { playPop } from '../utils/sound'
 import { computeGameStars } from '../utils/storage'
+import { InstallPwaBanner } from './InstallPwaBanner'
 import { ObjectIllustration } from './ObjectIllustration'
 
 interface HomeScreenProps {
@@ -92,6 +93,17 @@ const ALL_GAMES: GameCardMeta[] = [
     barClass: 'bg-amber-500',
     btnClass: 'bg-amber-500 border-amber-700 hover:bg-amber-600',
   },
+  {
+    id: 'tarik-garis',
+    title: 'Tarik Garis',
+    desc: 'Hubungkan angka dengan jumlah gambar dan cocokkan bayangan hitamnya.',
+    illustration: 'mangga',
+    borderClass: 'border-teal-300',
+    iconBgClass: 'bg-teal-50 border-teal-200',
+    badgeClass: 'bg-teal-50 border-teal-200 text-teal-800',
+    barClass: 'bg-teal-500',
+    btnClass: 'bg-teal-500 border-teal-700 hover:bg-teal-600',
+  },
 ]
 
 export function HomeScreen({ progress, onOpenRoadmap, onToggleSound }: HomeScreenProps) {
@@ -137,6 +149,8 @@ export function HomeScreen({ progress, onOpenRoadmap, onToggleSound }: HomeScree
       </header>
 
       <main className="mx-auto max-w-4xl px-3.5 sm:px-4 pt-5 pb-10">
+        <InstallPwaBanner />
+
         <section aria-labelledby="playable-games-heading" className="space-y-4">
           <div className="flex items-baseline justify-between px-0.5">
             <h2
@@ -145,12 +159,13 @@ export function HomeScreen({ progress, onOpenRoadmap, onToggleSound }: HomeScree
             >
               Pilih Kategori Permainan
             </h2>
-            <span className="text-xs font-bold text-stone-500">6 Game • 50 Level</span>
+            <span className="text-xs font-bold text-stone-500">{ALL_GAMES.length} Game Edukasi</span>
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:gap-4">
             {ALL_GAMES.map((game) => {
               const prog = progress.games[game.id]
+              const maxLevel = getMaxLevel(game.id)
               const stars = computeGameStars(prog)
               const doneCount = Object.keys(prog.levelStars).length
 
@@ -187,10 +202,10 @@ export function HomeScreen({ progress, onOpenRoadmap, onToggleSound }: HomeScree
                           className={`inline-flex items-center gap-1 rounded-lg sm:rounded-xl border px-2 py-0.5 text-[11px] sm:text-xs font-bold ${game.badgeClass}`}
                         >
                           <Star className="h-3 w-3 sm:h-3.5 sm:w-3.5 fill-amber-400 text-amber-500" />
-                          {stars}/{MAX_LEVEL * 3}
+                          {stars}/{maxLevel * 3}
                         </span>
                         <span className="text-[11px] sm:text-xs font-bold text-stone-500">
-                          Lv {prog.highestUnlocked}/{MAX_LEVEL}
+                          Lv {prog.highestUnlocked}/{maxLevel}
                         </span>
                       </div>
                     </div>
@@ -205,7 +220,7 @@ export function HomeScreen({ progress, onOpenRoadmap, onToggleSound }: HomeScree
                     <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#EFE5D1]">
                       <div
                         className={`h-full rounded-full ${game.barClass}`}
-                        style={{ width: `${Math.round((doneCount / MAX_LEVEL) * 100)}%` }}
+                        style={{ width: `${Math.round((doneCount / maxLevel) * 100)}%` }}
                       />
                     </div>
                   </div>

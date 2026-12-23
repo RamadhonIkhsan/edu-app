@@ -7,6 +7,7 @@ import { playPop } from '../utils/sound'
 interface GameHeaderProps {
   title: string
   level: number
+  maxLevel?: number
   currentStep: number
   totalSteps: number
   currentStars: number
@@ -18,6 +19,7 @@ interface GameHeaderProps {
 export function GameHeader({
   title,
   level,
+  maxLevel = MAX_LEVEL,
   currentStep,
   totalSteps,
   currentStars,
@@ -25,7 +27,14 @@ export function GameHeader({
   onBack,
   onToggleSound,
 }: GameHeaderProps) {
-  const difficulty = getDifficultyForLevel(level)
+  const difficulty =
+    maxLevel <= 10
+      ? level <= 3
+        ? 'mudah'
+        : level <= 6
+          ? 'sedang'
+          : 'sulit'
+      : getDifficultyForLevel(level)
   const diffMeta = DIFFICULTY_META[difficulty]
   const progressPct = Math.min(100, Math.round(((currentStep + 1) / totalSteps) * 100))
 
@@ -59,7 +68,7 @@ export function GameHeader({
             <p className="text-xs font-bold text-stone-500">
               {totalSteps > 1
                 ? `Soal ${Math.min(currentStep + 1, totalSteps)} dari ${totalSteps}`
-                : `Level ${level} dari ${MAX_LEVEL}`}
+                : `Level ${level} dari ${maxLevel}`}
             </p>
           </div>
 

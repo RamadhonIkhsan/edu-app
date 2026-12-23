@@ -7,6 +7,7 @@ import { RoundCompleteModal } from '../components/RoundCompleteModal'
 import { EDU_OBJECTS } from '../data/gameData'
 import { generateAnimalSoundLevel } from '../data/levelGenerator'
 import type { IllustrationId } from '../types/game'
+import { playAnimalSound } from '../utils/animalAudio'
 import {
   playCorrect,
   playPop,
@@ -45,6 +46,7 @@ export function AnimalSoundGame({
   const [showClue, setShowClue] = useState(false)
   const [mistakes, setMistakes] = useState(0)
   const [finished, setFinished] = useState(false)
+  const [isPlayingSound, setIsPlayingSound] = useState(false)
 
   useEffect(() => {
     setRoundIndex(0)
@@ -58,11 +60,17 @@ export function AnimalSoundGame({
   const current = questions[roundIndex] ?? questions[0]
   const currentStars = calculateStars(mistakes)
 
+  const triggerAnimalAudio = async (animalId: IllustrationId) => {
+    setIsPlayingSound(true)
+    const durationMs = await playAnimalSound(animalId)
+    window.setTimeout(() => setIsPlayingSound(false), Math.max(450, durationMs))
+  }
+
   useEffect(() => {
     if (!finished && status === 'playing') {
       const timer = window.setTimeout(() => {
-        speakIndonesian(current.spokenPrompt)
-      }, 220)
+        void triggerAnimalAudio(current.targetId)
+      }, 240)
       return () => window.clearTimeout(timer)
     }
   }, [current, finished, status])
@@ -127,16 +135,20 @@ export function AnimalSoundGame({
           <div className="mx-auto flex flex-col items-center gap-3 max-w-lg">
             <button
               type="button"
-              onClick={() => speakIndonesian(current.spokenPrompt)}
-              className="tactile-btn inline-flex items-center gap-3 rounded-3xl bg-sky-500 border-2 border-sky-700 border-b-4 px-6 py-3.5 font-display text-lg font-bold text-white hover:bg-sky-600 cursor-pointer"
+              onClick={() => void triggerAnimalAudio(current.targetId)}
+              className={`tactile-btn inline-flex items-center gap-3 rounded-3xl border-2 border-b-4 px-6 py-3.5 font-display text-lg font-bold text-white cursor-pointer transition-colors ${
+                isPlayingSound
+                  ? 'bg-emerald-500 border-emerald-700'
+                  : 'bg-sky-500 border-sky-700 hover:bg-sky-600'
+              }`}
             >
               <Volume2 className="h-6 w-6" />
-              <span>Dengarkan Suara Hewan</span>
+              <span>{isPlayingSound ? 'Memutar Suara...' : 'Putar Suara Hewan'}</span>
             </button>
 
             {(!current.hideSoundText || status === 'correct') && (
-              <p className="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-2 font-display text-xl font-bold text-amber-900">
-                &ldquo;{current.soundText}&rdquo;
+              <p className="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-2 font-display text-base sm:text-lg font-bold text-amber-900">
+                {current.soundText}
               </p>
             )}
 

@@ -1,5 +1,10 @@
 import { ArrowLeft, Lock, Play, Star, Volume2, VolumeX } from 'lucide-react'
-import { MAX_LEVEL, type GameId, type GameLevelProgress, type IllustrationId } from '../types/game'
+import {
+  getMaxLevel,
+  type GameId,
+  type GameLevelProgress,
+  type IllustrationId,
+} from '../types/game'
 import { playPop } from '../utils/sound'
 import { computeGameStars } from '../utils/storage'
 import { ObjectIllustration } from './ObjectIllustration'
@@ -82,9 +87,19 @@ const GAME_META: Record<
       'Pola 4 objek & slot kosong di tengah urutan pola',
     ],
   },
+  'tarik-garis': {
+    title: 'Tarik Garis',
+    subtitle: 'Hubungkan angka dengan jumlah gambar & cocokkan bayangan hitam',
+    illustration: 'mangga',
+    zoneNotes: [
+      'Matching Count: tarik garis angka 1–6 ke jumlah bentuk yang tepat',
+      'Matching Shadow: cocokkan gambar buah, hewan & tumbuhan ke bayangan hitamnya',
+      'Mode Campuran: gabungkan Matching Count (1–9) + Matching Shadow sekaligus',
+    ],
+  },
 }
 
-const ZONES = [
+const ZONES_50 = [
   {
     id: 'mudah',
     title: 'Zona 1 • Pemula (Mudah)',
@@ -108,6 +123,30 @@ const ZONES = [
   },
 ]
 
+const ZONES_10 = [
+  {
+    id: 'mudah',
+    title: 'Zona 1 • Matching Count',
+    range: [1, 3] as const,
+    badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+    ringClass: 'border-emerald-300 bg-emerald-50/70',
+  },
+  {
+    id: 'sedang',
+    title: 'Zona 2 • Matching Shadow',
+    range: [4, 6] as const,
+    badgeClass: 'bg-amber-100 text-amber-800 border-amber-300',
+    ringClass: 'border-amber-300 bg-amber-50/70',
+  },
+  {
+    id: 'sulit',
+    title: 'Zona 3 • Campuran Count + Shadow',
+    range: [7, 10] as const,
+    badgeClass: 'bg-orange-100 text-orange-800 border-orange-300',
+    ringClass: 'border-orange-300 bg-orange-50/70',
+  },
+]
+
 export function LevelRoadmapScreen({
   gameId,
   gameProgress,
@@ -117,9 +156,11 @@ export function LevelRoadmapScreen({
   onToggleSound,
 }: LevelRoadmapScreenProps) {
   const meta = GAME_META[gameId]
+  const maxLevel = getMaxLevel(gameId)
+  const zones = maxLevel <= 10 ? ZONES_10 : ZONES_50
   const totalGameStars = computeGameStars(gameProgress)
   const completedCount = Object.keys(gameProgress.levelStars).length
-  const progressPct = Math.round((completedCount / MAX_LEVEL) * 100)
+  const progressPct = Math.round((completedCount / maxLevel) * 100)
 
   return (
     <div className="min-h-dvh bg-[#FFF9F0] safe-bottom">
@@ -142,18 +183,18 @@ export function LevelRoadmapScreen({
               Peta Level • {meta.title}
             </h1>
             <p className="text-xs font-bold text-stone-500">
-              {completedCount} dari {MAX_LEVEL} level selesai
+              {completedCount} dari {maxLevel} level selesai
             </p>
           </div>
 
           <div className="flex items-center gap-2">
             <div
               className="flex h-11 items-center gap-1.5 rounded-2xl bg-amber-100 border-2 border-amber-300 px-3 font-display text-sm font-bold text-amber-800"
-              aria-label={`Bintang terkumpul: ${totalGameStars} dari ${MAX_LEVEL * 3}`}
+              aria-label={`Bintang terkumpul: ${totalGameStars} dari ${maxLevel * 3}`}
             >
               <Star className="h-4 w-4 fill-amber-500 text-amber-600" />
               <span>
-                {totalGameStars}/{MAX_LEVEL * 3}
+                {totalGameStars}/{maxLevel * 3}
               </span>
             </div>
 
@@ -211,8 +252,8 @@ export function LevelRoadmapScreen({
           </div>
         </section>
 
-        {/* Roadmap Zones (Levels 1 - 50) */}
-        {ZONES.map((zone, zoneIdx) => {
+        {/* Roadmap Zones */}
+        {zones.map((zone, zoneIdx) => {
           const [start, end] = zone.range
           const levels = Array.from({ length: end - start + 1 }, (_, i) => start + i)
           const zoneStars = levels.reduce(

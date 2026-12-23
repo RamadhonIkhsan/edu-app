@@ -1,8 +1,11 @@
 import type {
   AnimalSoundQuestion,
+  CountShapeId,
   CountingLevel,
   Difficulty,
   IllustrationId,
+  LineMatchLevel,
+  LineMatchPair,
   MemoryMatchLevel,
   PatternQuestion,
   SortingCategoryDef,
@@ -440,17 +443,17 @@ interface AnimalSoundEntry {
 }
 
 const ANIMAL_SOUND_BANK: AnimalSoundEntry[] = [
-  { objectId: 'kucing', soundText: 'Meong... Meong!', spokenPrompt: 'Meong, meong! Hewan apakah aku?' },
-  { objectId: 'sapi', soundText: 'Mooo... Mooo!', spokenPrompt: 'Mooo, mooo! Aku menghasilkan susu segar. Hewan apakah aku?' },
-  { objectId: 'bebek', soundText: 'Kwek... Kwek!', spokenPrompt: 'Kwek, kwek, kwek! Aku suka berenang. Hewan apakah aku?' },
-  { objectId: 'singa', soundText: 'Aummm... Aummm!', spokenPrompt: 'Aummm! Aku dijuluki raja hutan. Hewan apakah aku?' },
-  { objectId: 'gajah', soundText: 'Preeet... Preeet!', spokenPrompt: 'Preeet! Belalaiku sangat panjang. Hewan apakah aku?' },
-  { objectId: 'ikan', soundText: 'Blub... Blub!', spokenPrompt: 'Blub, blub, blub! Aku berenang memakai sirip. Hewan apakah aku?' },
-  { objectId: 'kelinci', soundText: 'Cit... Cit! Hop, hop!', spokenPrompt: 'Hop, hop! Telingaku panjang dan aku suka melompat. Hewan apakah aku?' },
-  { objectId: 'jerapah', soundText: 'Humm... Humm!', spokenPrompt: 'Humm! Leherku paling tinggi di hutan. Hewan apakah aku?' },
-  { objectId: 'paus', soundText: 'Huuuummm... Byur!', spokenPrompt: 'Huuuummm, byur! Aku hewan raksasa di lautan. Hewan apakah aku?' },
-  { objectId: 'kurakura', soundText: 'Krek... Krek!', spokenPrompt: 'Krek, krek! Aku berjalan pelan membawa tempurung keras. Hewan apakah aku?' },
-  { objectId: 'gurita', soundText: 'Sploosh... Sploosh!', spokenPrompt: 'Sploosh! Aku hidup di laut dan punya delapan lengan. Hewan apakah aku?' },
+  { objectId: 'kucing', soundText: 'Suara mengeong lembut', spokenPrompt: 'Hewan berbulu lembut yang suka mengeong' },
+  { objectId: 'sapi', soundText: 'Suara lenguhan panjang', spokenPrompt: 'Hewan ternak penghasil susu segar' },
+  { objectId: 'bebek', soundText: 'Suara kwek-kwek di kolam', spokenPrompt: 'Unggas berparuh lebar yang suka berenang' },
+  { objectId: 'singa', soundText: 'Suara auman menggelegar', spokenPrompt: 'Hewan yang dijuluki raja hutan dengan surai lebat' },
+  { objectId: 'gajah', soundText: 'Suara trompet belalai', spokenPrompt: 'Hewan darat terbesar yang punya belalai panjang' },
+  { objectId: 'ikan', soundText: 'Suara gelembung air', spokenPrompt: 'Hewan bersirip yang berenang di air' },
+  { objectId: 'kelinci', soundText: 'Suara lompatan & cicit halus', spokenPrompt: 'Hewan bertelinga panjang yang suka melompat' },
+  { objectId: 'jerapah', soundText: 'Suara dengungan & kunyahan daun', spokenPrompt: 'Hewan tertinggi dengan leher sangat panjang' },
+  { objectId: 'paus', soundText: 'Suara nyanyian laut dalam', spokenPrompt: 'Mamalia raksasa yang hidup di lautan' },
+  { objectId: 'kurakura', soundText: 'Suara ketukan tempurung', spokenPrompt: 'Hewan berjalan pelan yang memiliki tempurung keras' },
+  { objectId: 'gurita', soundText: 'Suara cipratan air laut', spokenPrompt: 'Hewan laut yang punya delapan lengan' },
 ]
 
 export function generateAnimalSoundLevel(level: number): AnimalSoundQuestion[] {
@@ -599,5 +602,156 @@ export function generatePatternLevel(level: number): PatternQuestion[] {
       options,
     }
   })
+}
+
+const COUNT_SHAPES: CountShapeId[] = [
+  'star',
+  'triangle',
+  'moon',
+  'square',
+  'circle',
+  'hexagon',
+  'diamond',
+  'heart',
+]
+
+const SHADOW_FRUIT_POOL: IllustrationId[] = [
+  'mangga',
+  'apel',
+  'pisang',
+  'semangka',
+  'stroberi',
+  'jeruk',
+]
+
+const SHADOW_ANIMAL_POOL: IllustrationId[] = [
+  'kucing',
+  'gajah',
+  'ikan',
+  'bebek',
+  'kelinci',
+  'singa',
+  'paus',
+  'kurakura',
+]
+
+const SHADOW_PLANT_POOL: IllustrationId[] = [
+  'mangga',
+  'bunga',
+  'pohon',
+  'jamur',
+  'kaktus',
+  'wortel',
+  'daun',
+  'jagung',
+]
+
+export function generateLineMatchLevel(level: number): LineMatchLevel {
+  const clamped = Math.max(1, Math.min(10, level))
+  const rand = seededRandom(clamped * 719 + 89)
+
+  // Levels 1-3: Matching Count (number <-> count of shapes)
+  if (clamped <= 3) {
+    const countTotal = clamped === 1 ? 4 : clamped === 2 ? 5 : 6
+    const numbers = Array.from({ length: countTotal }, (_, i) => i + 1)
+    const shapes = pickShuffled(COUNT_SHAPES, countTotal, rand)
+
+    const pairs: LineMatchPair[] = numbers.map((num, idx) => ({
+      id: `cnt-${clamped}-${num}`,
+      kind: 'count',
+      count: num,
+      shapeId: shapes[idx % shapes.length],
+      label: `${num}`,
+    }))
+
+    return {
+      level: clamped,
+      mode: 'count',
+      title: 'Cocokkan Angka & Jumlah',
+      subtitle: 'Tarik garis dari angka di kiri ke kelompok gambar yang jumlahnya sama.',
+      pairs,
+    }
+  }
+
+  // Levels 4-6: Matching Shadow (colored object <-> full black silhouette)
+  if (clamped <= 6) {
+    const pool =
+      clamped === 4
+        ? SHADOW_FRUIT_POOL
+        : clamped === 5
+          ? SHADOW_ANIMAL_POOL
+          : SHADOW_PLANT_POOL
+    const pairCount = clamped === 4 ? 4 : clamped === 5 ? 5 : 6
+    // Always include 'mangga' on Level 4 and Level 6 for variety & familiarity
+    const mustInclude: IllustrationId[] = clamped === 4 || clamped === 6 ? ['mangga'] : []
+    const restPool = pool.filter((id) => !mustInclude.includes(id))
+    const chosen = [...mustInclude, ...pickShuffled(restPool, pairCount - mustInclude.length, rand)]
+
+    const pairs: LineMatchPair[] = chosen.map((objectId) => ({
+      id: `shd-${clamped}-${objectId}`,
+      kind: 'shadow',
+      objectId,
+      label: EDU_OBJECTS[objectId].name,
+    }))
+
+    return {
+      level: clamped,
+      mode: 'shadow',
+      title: 'Cocokkan Gambar & Bayangan',
+      subtitle: 'Tarik garis dari gambar berwarna di kiri ke bayangan hitamnya di kanan.',
+      pairs,
+    }
+  }
+
+  // Levels 7-10: Mixed (Matching Count + Matching Shadow on the same board!)
+  const countSpecs: Record<number, { counts: number[]; shadowCount: number }> = {
+    7: { counts: [2, 4, 6], shadowCount: 2 },
+    8: { counts: [3, 5, 7], shadowCount: 3 },
+    9: { counts: [1, 4, 6, 8], shadowCount: 3 },
+    10: { counts: [1, 3, 5, 7, 9], shadowCount: 3 },
+  }
+
+  const spec = countSpecs[clamped] ?? countSpecs[10]
+  const shapes = pickShuffled(COUNT_SHAPES, spec.counts.length, rand)
+  const countPairs: LineMatchPair[] = spec.counts.map((num, idx) => ({
+    id: `mix-cnt-${clamped}-${num}`,
+    kind: 'count',
+    count: num,
+    shapeId: shapes[idx % shapes.length],
+    label: `${num}`,
+  }))
+
+  const mixedShadowPool: IllustrationId[] = [
+    'mangga',
+    'apel',
+    'kucing',
+    'gajah',
+    'bunga',
+    'ikan',
+    'pisang',
+    'pohon',
+    'kelinci',
+    'semangka',
+  ]
+  const restShadow = mixedShadowPool.filter((id) => id !== 'mangga')
+  const shadowIds: IllustrationId[] = [
+    'mangga',
+    ...pickShuffled(restShadow, Math.max(0, spec.shadowCount - 1), rand),
+  ]
+
+  const shadowPairs: LineMatchPair[] = shadowIds.map((objectId) => ({
+    id: `mix-shd-${clamped}-${objectId}`,
+    kind: 'shadow',
+    objectId,
+    label: EDU_OBJECTS[objectId].name,
+  }))
+
+  return {
+    level: clamped,
+    mode: 'mixed',
+    title: 'Campuran: Hitung & Bayangan',
+    subtitle: 'Tarik garis untuk mencocokkan angka dengan jumlah bentuk, serta gambar dengan bayangannya!',
+    pairs: [...countPairs, ...shadowPairs],
+  }
 }
 

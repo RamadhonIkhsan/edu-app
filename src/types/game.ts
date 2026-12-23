@@ -7,6 +7,7 @@ export type GameId =
   | 'tebak-suara'
   | 'cocokkan-kartu'
   | 'lengkapi-pola'
+  | 'tarik-garis'
 
 export type ObjectCategory = 'hewan' | 'tumbuhan' | 'buah' | 'sayur'
 export type HabitatType = 'darat' | 'air'
@@ -29,6 +30,7 @@ export type IllustrationId =
   | 'jamur'
   | 'kaktus'
   | 'apel'
+  | 'mangga'
   | 'pisang'
   | 'jeruk'
   | 'semangka'
@@ -116,6 +118,35 @@ export interface PatternQuestion {
   options: IllustrationId[]
 }
 
+export type CountShapeId =
+  | 'star'
+  | 'triangle'
+  | 'moon'
+  | 'square'
+  | 'circle'
+  | 'hexagon'
+  | 'diamond'
+  | 'heart'
+
+export interface LineMatchPair {
+  id: string
+  kind: 'count' | 'shadow'
+  /** For 'count': number 1-9 */
+  count?: number
+  shapeId?: CountShapeId
+  /** For 'shadow' (or optional count object): illustration id */
+  objectId?: IllustrationId
+  label: string
+}
+
+export interface LineMatchLevel {
+  level: number
+  mode: 'count' | 'shadow' | 'mixed'
+  title: string
+  subtitle: string
+  pairs: LineMatchPair[]
+}
+
 export interface GameLevelProgress {
   highestUnlocked: number
   /** Best star count (1-3) recorded for each completed level number (1-50) */
@@ -129,3 +160,17 @@ export interface UserProgress {
 }
 
 export const MAX_LEVEL = 50
+
+export const GAME_MAX_LEVELS: Record<GameId, number> = {
+  'susun-huruf': 50,
+  'hitung-buah': 50,
+  kelompokkan: 50,
+  'tebak-suara': 50,
+  'cocokkan-kartu': 50,
+  'lengkapi-pola': 50,
+  'tarik-garis': 10,
+}
+
+export function getMaxLevel(gameId: GameId): number {
+  return GAME_MAX_LEVELS[gameId]
+}

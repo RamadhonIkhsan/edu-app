@@ -1,4 +1,9 @@
-import { MAX_LEVEL, type GameId, type GameLevelProgress, type UserProgress } from '../types/game'
+import {
+  getMaxLevel,
+  type GameId,
+  type GameLevelProgress,
+  type UserProgress,
+} from '../types/game'
 
 const STORAGE_KEY = 'ceriaedu_progress_v2'
 
@@ -20,14 +25,19 @@ export function createDefaultProgress(): UserProgress {
       'tebak-suara': createEmptyGameProgress(),
       'cocokkan-kartu': createEmptyGameProgress(),
       'lengkapi-pola': createEmptyGameProgress(),
+      'tarik-garis': createEmptyGameProgress(),
     },
   }
 }
 
-function sanitizeGameProgress(raw?: Partial<GameLevelProgress>): GameLevelProgress {
+function sanitizeGameProgress(
+  gameId: GameId,
+  raw?: Partial<GameLevelProgress>,
+): GameLevelProgress {
+  const maxLevel = getMaxLevel(gameId)
   const highestUnlocked =
     typeof raw?.highestUnlocked === 'number'
-      ? Math.max(1, Math.min(MAX_LEVEL, Math.floor(raw.highestUnlocked)))
+      ? Math.max(1, Math.min(maxLevel, Math.floor(raw.highestUnlocked)))
       : 1
 
   const levelStars: Record<number, number> = {}
@@ -35,7 +45,7 @@ function sanitizeGameProgress(raw?: Partial<GameLevelProgress>): GameLevelProgre
     for (const [k, v] of Object.entries(raw.levelStars)) {
       const lvl = Number(k)
       const stars = Number(v)
-      if (Number.isInteger(lvl) && lvl >= 1 && lvl <= MAX_LEVEL && stars >= 1 && stars <= 3) {
+      if (Number.isInteger(lvl) && lvl >= 1 && lvl <= maxLevel && stars >= 1 && stars <= 3) {
         levelStars[lvl] = Math.floor(stars)
       }
     }
@@ -58,12 +68,13 @@ export function loadProgress(): UserProgress {
     if (!raw) return createDefaultProgress()
     const parsed = JSON.parse(raw) as Partial<UserProgress>
     const games: UserProgress['games'] = {
-      'susun-huruf': sanitizeGameProgress(parsed.games?.['susun-huruf']),
-      'hitung-buah': sanitizeGameProgress(parsed.games?.['hitung-buah']),
-      kelompokkan: sanitizeGameProgress(parsed.games?.kelompokkan),
-      'tebak-suara': sanitizeGameProgress(parsed.games?.['tebak-suara']),
-      'cocokkan-kartu': sanitizeGameProgress(parsed.games?.['cocokkan-kartu']),
-      'lengkapi-pola': sanitizeGameProgress(parsed.games?.['lengkapi-pola']),
+      'susun-huruf': sanitizeGameProgress('susun-huruf', parsed.games?.['susun-huruf']),
+      'hitung-buah': sanitizeGameProgress('hitung-buah', parsed.games?.['hitung-buah']),
+      kelompokkan: sanitizeGameProgress('kelompokkan', parsed.games?.kelompokkan),
+      'tebak-suara': sanitizeGameProgress('tebak-suara', parsed.games?.['tebak-suara']),
+      'cocokkan-kartu': sanitizeGameProgress('cocokkan-kartu', parsed.games?.['cocokkan-kartu']),
+      'lengkapi-pola': sanitizeGameProgress('lengkapi-pola', parsed.games?.['lengkapi-pola']),
+      'tarik-garis': sanitizeGameProgress('tarik-garis', parsed.games?.['tarik-garis']),
     }
 
     return {
@@ -90,11 +101,12 @@ export function recordLevelCompletion(
   level: number,
   earnedStars: number,
 ): UserProgress {
+  const maxLevel = getMaxLevel(gameId)
   const clampedStars = Math.max(1, Math.min(3, Math.round(earnedStars)))
   const prevGame = current.games[gameId]
   const prevBest = prevGame.levelStars[level] ?? 0
   const nextBest = Math.max(prevBest, clampedStars)
-  const nextUnlocked = Math.min(MAX_LEVEL, Math.max(prevGame.highestUnlocked, level + 1))
+  const nextUnlocked = Math.min(maxLevel, Math.max(prevGame.highestUnlocked, level + 1))
 
   const nextGames: UserProgress['games'] = {
     ...current.games,
