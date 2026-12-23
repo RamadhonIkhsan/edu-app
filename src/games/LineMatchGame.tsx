@@ -16,10 +16,8 @@ import {
 
 interface LineMatchGameProps {
   level: number
-  soundEnabled: boolean
   onBack: () => void
   onNextLevel: () => void
-  onToggleSound: () => void
   onComplete: (starsEarned: number) => void
 }
 
@@ -178,10 +176,8 @@ function buildCurvePath(p1: Point, p2: Point): string {
 
 export function LineMatchGame({
   level,
-  soundEnabled,
   onBack,
   onNextLevel,
-  onToggleSound,
   onComplete,
 }: LineMatchGameProps) {
   const config = useMemo(() => generateLineMatchLevel(level), [level])
@@ -430,9 +426,7 @@ export function LineMatchGame({
         currentStep={matchedIds.length}
         totalSteps={leftItems.length}
         currentStars={currentStars}
-        soundEnabled={soundEnabled}
         onBack={onBack}
-        onToggleSound={onToggleSound}
       />
 
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-4 px-3 sm:px-4 py-4">

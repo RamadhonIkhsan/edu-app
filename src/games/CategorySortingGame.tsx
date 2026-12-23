@@ -15,10 +15,8 @@ import {
 
 interface CategorySortingGameProps {
   level: number
-  soundEnabled: boolean
   onBack: () => void
   onNextLevel: () => void
-  onToggleSound: () => void
   onComplete: (starsEarned: number) => void
 }
 
@@ -70,10 +68,8 @@ function calculateStars(mistakes: number): number {
 
 export function CategorySortingGame({
   level,
-  soundEnabled,
   onBack,
   onNextLevel,
-  onToggleSound,
   onComplete,
 }: CategorySortingGameProps) {
   const currentRound = useMemo(() => generateSortingLevel(level), [level])
@@ -203,9 +199,7 @@ export function CategorySortingGame({
         currentStep={cards.length - remainingCards.length}
         totalSteps={cards.length}
         currentStars={currentStars}
-        soundEnabled={soundEnabled}
         onBack={onBack}
-        onToggleSound={onToggleSound}
       />
 
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-between gap-5 px-4 py-5">

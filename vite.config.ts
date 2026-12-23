@@ -16,6 +16,7 @@ export default defineConfig({
         'pwa-192x192.png',
         'pwa-512x512.png',
         'pwa-maskable-512x512.png',
+        'sfx-button-click.mp3',
       ],
       manifest: {
         name: 'CeriaEdu — Game Edukasi Interaktif',

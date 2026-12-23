@@ -1,5 +1,5 @@
 let audioCtx: AudioContext | null = null
-let soundEnabled = true
+let clickAudioTemplate: HTMLAudioElement | null = null
 
 function getAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null
@@ -17,15 +17,17 @@ function getAudioContext(): AudioContext | null {
   return audioCtx
 }
 
-export function setSoundEnabled(enabled: boolean): void {
-  soundEnabled = enabled
-  if (!enabled && typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    window.speechSynthesis.cancel()
+function getClickAudio(): HTMLAudioElement | null {
+  if (typeof window === 'undefined') return null
+  if (!clickAudioTemplate) {
+    clickAudioTemplate = new Audio('/sfx-button-click.mp3')
+    clickAudioTemplate.preload = 'auto'
   }
+  return clickAudioTemplate
 }
 
 export function isSoundEnabled(): boolean {
-  return soundEnabled
+  return true
 }
 
 function playTone(
@@ -35,7 +37,6 @@ function playTone(
   volume = 0.14,
   delay = 0,
 ): void {
-  if (!soundEnabled) return
   const ctx = getAudioContext()
   if (!ctx) return
 
@@ -58,7 +59,21 @@ function playTone(
 }
 
 export function playPop(): void {
-  playTone(520, 0.08, 'triangle', 0.12)
+  const tpl = getClickAudio()
+  if (!tpl) {
+    playTone(520, 0.08, 'triangle', 0.12)
+    return
+  }
+
+  try {
+    const instance = tpl.cloneNode(true) as HTMLAudioElement
+    instance.volume = 0.85
+    void instance.play().catch(() => {
+      playTone(520, 0.08, 'triangle', 0.12)
+    })
+  } catch {
+    playTone(520, 0.08, 'triangle', 0.12)
+  }
 }
 
 export function playSnap(): void {
@@ -85,7 +100,6 @@ export function playVictory(): void {
 }
 
 export function speakIndonesian(text: string): void {
-  if (!soundEnabled) return
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
 
   try {

@@ -16,10 +16,8 @@ import {
 
 interface MemoryMatchGameProps {
   level: number
-  soundEnabled: boolean
   onBack: () => void
   onNextLevel: () => void
-  onToggleSound: () => void
   onComplete: (starsEarned: number) => void
 }
 
@@ -49,10 +47,8 @@ function calculateStars(mistakes: number, pairCount: number): number {
 
 export function MemoryMatchGame({
   level,
-  soundEnabled,
   onBack,
   onNextLevel,
-  onToggleSound,
   onComplete,
 }: MemoryMatchGameProps) {
   const config = useMemo(() => generateMemoryMatchLevel(level), [level])
@@ -160,9 +156,7 @@ export function MemoryMatchGame({
         currentStep={matchedPairIds.length}
         totalSteps={config.pairs.length}
         currentStars={currentStars}
-        soundEnabled={soundEnabled}
         onBack={onBack}
-        onToggleSound={onToggleSound}
       />
 
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-4 px-4 py-5">

@@ -1,4 +1,4 @@
-import { Map, Star, Volume2, VolumeX } from 'lucide-react'
+import { Map, Star } from 'lucide-react'
 import { getMaxLevel, type GameId, type IllustrationId, type UserProgress } from '../types/game'
 import { playPop } from '../utils/sound'
 import { computeGameStars } from '../utils/storage'
@@ -8,7 +8,6 @@ import { ObjectIllustration } from './ObjectIllustration'
 interface HomeScreenProps {
   progress: UserProgress
   onOpenRoadmap: (gameId: GameId) => void
-  onToggleSound: () => void
 }
 
 interface GameCardMeta {
@@ -106,7 +105,7 @@ const ALL_GAMES: GameCardMeta[] = [
   },
 ]
 
-export function HomeScreen({ progress, onOpenRoadmap, onToggleSound }: HomeScreenProps) {
+export function HomeScreen({ progress, onOpenRoadmap }: HomeScreenProps) {
   return (
     <div className="min-h-dvh bg-[#FFF9F0] safe-bottom">
       <header className="safe-top sticky top-0 z-20 bg-[#FFF9F0]/95 backdrop-blur-xs border-b border-[#EADFCB] px-4 pb-3">
@@ -123,27 +122,12 @@ export function HomeScreen({ progress, onOpenRoadmap, onToggleSound }: HomeScree
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <div
-              className="flex h-11 items-center gap-1.5 rounded-2xl bg-amber-100 border-2 border-amber-300 px-3.5 font-display font-bold text-amber-800"
-              aria-label={`Total bintang: ${progress.totalStars}`}
-            >
-              <Star className="h-4 w-4 fill-amber-500 text-amber-600" />
-              <span>{progress.totalStars}</span>
-            </div>
-
-            <button
-              type="button"
-              onClick={onToggleSound}
-              aria-label={progress.soundEnabled ? 'Matikan suara' : 'Nyalakan suara'}
-              className="tactile-btn flex h-11 w-11 items-center justify-center rounded-2xl bg-white border-2 border-[#E2D6BE] border-b-4 text-slate-700 hover:bg-sky-50 cursor-pointer"
-            >
-              {progress.soundEnabled ? (
-                <Volume2 className="h-5 w-5 text-sky-600" />
-              ) : (
-                <VolumeX className="h-5 w-5 text-stone-400" />
-              )}
-            </button>
+          <div
+            className="flex h-11 items-center gap-1.5 rounded-2xl bg-amber-100 border-2 border-amber-300 px-3.5 font-display font-bold text-amber-800"
+            aria-label={`Total bintang: ${progress.totalStars}`}
+          >
+            <Star className="h-4 w-4 fill-amber-500 text-amber-600" />
+            <span>{progress.totalStars}</span>
           </div>
         </div>
       </header>

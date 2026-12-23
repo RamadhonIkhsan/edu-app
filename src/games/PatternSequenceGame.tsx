@@ -17,10 +17,8 @@ import {
 
 interface PatternSequenceGameProps {
   level: number
-  soundEnabled: boolean
   onBack: () => void
   onNextLevel: () => void
-  onToggleSound: () => void
   onComplete: (starsEarned: number) => void
 }
 
@@ -42,10 +40,8 @@ function calculateStars(mistakes: number): number {
 
 export function PatternSequenceGame({
   level,
-  soundEnabled,
   onBack,
   onNextLevel,
-  onToggleSound,
   onComplete,
 }: PatternSequenceGameProps) {
   const questions = useMemo(() => generatePatternLevel(level), [level])
@@ -149,9 +145,7 @@ export function PatternSequenceGame({
         currentStep={roundIndex}
         totalSteps={questions.length}
         currentStars={currentStars}
-        soundEnabled={soundEnabled}
         onBack={onBack}
-        onToggleSound={onToggleSound}
       />
 
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-between gap-5 px-4 py-5">

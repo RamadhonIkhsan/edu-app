@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { HomeScreen } from './components/HomeScreen'
 import { LevelRoadmapScreen } from './components/LevelRoadmapScreen'
 import { AnimalSoundGame } from './games/AnimalSoundGame'
@@ -9,8 +9,7 @@ import { MemoryMatchGame } from './games/MemoryMatchGame'
 import { PatternSequenceGame } from './games/PatternSequenceGame'
 import { WordBuilderGame } from './games/WordBuilderGame'
 import { getMaxLevel, type GameId, type UserProgress } from './types/game'
-import { playPop, setSoundEnabled } from './utils/sound'
-import { loadProgress, recordLevelCompletion, saveProgress } from './utils/storage'
+import { loadProgress, recordLevelCompletion } from './utils/storage'
 
 type ScreenState =
   | { view: 'home' }
@@ -20,20 +19,6 @@ type ScreenState =
 export function App() {
   const [screen, setScreen] = useState<ScreenState>({ view: 'home' })
   const [progress, setProgress] = useState<UserProgress>(() => loadProgress())
-
-  useEffect(() => {
-    setSoundEnabled(progress.soundEnabled)
-  }, [progress.soundEnabled])
-
-  const handleToggleSound = () => {
-    setProgress((prev) => {
-      const next = { ...prev, soundEnabled: !prev.soundEnabled }
-      setSoundEnabled(next.soundEnabled)
-      saveProgress(next)
-      if (next.soundEnabled) playPop()
-      return next
-    })
-  }
 
   const handleLevelComplete = (gameId: GameId, level: number, starsEarned: number) => {
     setProgress((prev) => recordLevelCompletion(prev, gameId, level, starsEarned))
@@ -52,10 +37,8 @@ export function App() {
       <LevelRoadmapScreen
         gameId={screen.gameId}
         gameProgress={progress.games[screen.gameId]}
-        soundEnabled={progress.soundEnabled}
         onBack={() => setScreen({ view: 'home' })}
         onSelectLevel={(level) => setScreen({ view: 'play', gameId: screen.gameId, level })}
-        onToggleSound={handleToggleSound}
       />
     )
   }
@@ -64,10 +47,8 @@ export function App() {
     const { gameId, level } = screen
     const sharedProps = {
       level,
-      soundEnabled: progress.soundEnabled,
       onBack: () => setScreen({ view: 'roadmap', gameId }),
       onNextLevel: () => handleNextLevel(gameId, level),
-      onToggleSound: handleToggleSound,
       onComplete: (stars: number) => handleLevelComplete(gameId, level, stars),
     }
 
@@ -93,7 +74,6 @@ export function App() {
     <HomeScreen
       progress={progress}
       onOpenRoadmap={(gameId) => setScreen({ view: 'roadmap', gameId })}
-      onToggleSound={handleToggleSound}
     />
   )
 }

@@ -17,10 +17,8 @@ import {
 
 interface WordBuilderGameProps {
   level: number
-  soundEnabled: boolean
   onBack: () => void
   onNextLevel: () => void
-  onToggleSound: () => void
   onComplete: (starsEarned: number) => void
 }
 
@@ -58,10 +56,8 @@ function calculateStars(mistakes: number): number {
 
 export function WordBuilderGame({
   level,
-  soundEnabled,
   onBack,
   onNextLevel,
-  onToggleSound,
   onComplete,
 }: WordBuilderGameProps) {
   const puzzles = useMemo(() => generateWordLevel(level), [level])
@@ -280,9 +276,7 @@ export function WordBuilderGame({
         currentStep={roundIndex}
         totalSteps={puzzles.length}
         currentStars={currentStars}
-        soundEnabled={soundEnabled}
         onBack={onBack}
-        onToggleSound={onToggleSound}
       />
 
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-between gap-5 px-4 py-5">

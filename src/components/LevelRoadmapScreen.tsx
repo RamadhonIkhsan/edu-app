@@ -1,4 +1,4 @@
-import { ArrowLeft, Lock, Play, Star, Volume2, VolumeX } from 'lucide-react'
+import { ArrowLeft, Lock, Play, Star } from 'lucide-react'
 import {
   getMaxLevel,
   type GameId,
@@ -12,10 +12,8 @@ import { ObjectIllustration } from './ObjectIllustration'
 interface LevelRoadmapScreenProps {
   gameId: GameId
   gameProgress: GameLevelProgress
-  soundEnabled: boolean
   onBack: () => void
   onSelectLevel: (level: number) => void
-  onToggleSound: () => void
 }
 
 const GAME_META: Record<
@@ -150,10 +148,8 @@ const ZONES_10 = [
 export function LevelRoadmapScreen({
   gameId,
   gameProgress,
-  soundEnabled,
   onBack,
   onSelectLevel,
-  onToggleSound,
 }: LevelRoadmapScreenProps) {
   const meta = GAME_META[gameId]
   const maxLevel = getMaxLevel(gameId)
@@ -187,29 +183,14 @@ export function LevelRoadmapScreen({
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
-            <div
-              className="flex h-11 items-center gap-1.5 rounded-2xl bg-amber-100 border-2 border-amber-300 px-3 font-display text-sm font-bold text-amber-800"
-              aria-label={`Bintang terkumpul: ${totalGameStars} dari ${maxLevel * 3}`}
-            >
-              <Star className="h-4 w-4 fill-amber-500 text-amber-600" />
-              <span>
-                {totalGameStars}/{maxLevel * 3}
-              </span>
-            </div>
-
-            <button
-              type="button"
-              onClick={onToggleSound}
-              aria-label={soundEnabled ? 'Matikan suara' : 'Nyalakan suara'}
-              className="tactile-btn flex h-11 w-11 items-center justify-center rounded-2xl bg-white border-2 border-[#E2D6BE] border-b-4 text-slate-700 hover:bg-sky-50 cursor-pointer"
-            >
-              {soundEnabled ? (
-                <Volume2 className="h-5 w-5 text-sky-600" />
-              ) : (
-                <VolumeX className="h-5 w-5 text-stone-400" />
-              )}
-            </button>
+          <div
+            className="flex h-11 items-center gap-1.5 rounded-2xl bg-amber-100 border-2 border-amber-300 px-3 font-display text-sm font-bold text-amber-800"
+            aria-label={`Bintang terkumpul: ${totalGameStars} dari ${maxLevel * 3}`}
+          >
+            <Star className="h-4 w-4 fill-amber-500 text-amber-600" />
+            <span>
+              {totalGameStars}/{maxLevel * 3}
+            </span>
           </div>
         </div>
       </header>

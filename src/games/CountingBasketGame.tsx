@@ -16,10 +16,8 @@ import {
 
 interface CountingBasketGameProps {
   level: number
-  soundEnabled: boolean
   onBack: () => void
   onNextLevel: () => void
-  onToggleSound: () => void
   onComplete: (starsEarned: number) => void
 }
 
@@ -41,10 +39,8 @@ function calculateStars(mistakes: number): number {
 
 export function CountingBasketGame({
   level,
-  soundEnabled,
   onBack,
   onNextLevel,
-  onToggleSound,
   onComplete,
 }: CountingBasketGameProps) {
   const levels = useMemo(() => generateCountingLevel(level), [level])
@@ -169,9 +165,7 @@ export function CountingBasketGame({
         currentStep={roundIndex}
         totalSteps={levels.length}
         currentStars={currentStars}
-        soundEnabled={soundEnabled}
         onBack={onBack}
-        onToggleSound={onToggleSound}
       />
 
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-5 px-4 py-5">
