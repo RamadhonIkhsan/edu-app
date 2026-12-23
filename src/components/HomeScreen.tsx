@@ -162,7 +162,7 @@ export function HomeScreen({ progress, onOpenRoadmap, onToggleSound }: HomeScree
             <span className="text-xs font-bold text-stone-500">{ALL_GAMES.length} Game Edukasi</span>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {ALL_GAMES.map((game) => {
               const prog = progress.games[game.id]
               const maxLevel = getMaxLevel(game.id)
@@ -172,48 +172,41 @@ export function HomeScreen({ progress, onOpenRoadmap, onToggleSound }: HomeScree
               return (
                 <article
                   key={game.id}
-                  className={`flex flex-col justify-between rounded-2xl sm:rounded-3xl bg-white border-2 border-b-6 sm:border-b-8 p-3.5 sm:p-5 ${game.borderClass}`}
+                  className={`flex flex-col justify-between rounded-3xl bg-white border-2 border-b-8 p-5 ${game.borderClass}`}
                 >
                   <div>
-                    <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="flex items-start justify-between gap-3">
                       <div
-                        className={`flex h-14 sm:h-20 items-center justify-center gap-0.5 sm:gap-1 rounded-2xl border-2 p-1.5 sm:p-2 ${
-                          game.secondIllustration ? 'w-18 sm:w-24' : 'w-14 sm:w-20'
+                        className={`flex h-20 items-center justify-center gap-1 rounded-2xl border-2 p-2 ${
+                          game.secondIllustration ? 'w-24' : 'w-20'
                         } ${game.iconBgClass}`}
                       >
                         <ObjectIllustration
                           id={game.illustration}
-                          className={
-                            game.secondIllustration
-                              ? 'w-7 h-7 sm:w-10 sm:h-10'
-                              : 'w-11 h-11 sm:w-16 sm:h-16'
-                          }
+                          className={game.secondIllustration ? 'w-10 h-10' : 'w-16 h-16'}
                         />
                         {game.secondIllustration && (
-                          <ObjectIllustration
-                            id={game.secondIllustration}
-                            className="w-7 h-7 sm:w-10 sm:h-10"
-                          />
+                          <ObjectIllustration id={game.secondIllustration} className="w-10 h-10" />
                         )}
                       </div>
 
-                      <div className="flex flex-col items-end gap-0.5">
+                      <div className="flex flex-col items-end gap-1">
                         <span
-                          className={`inline-flex items-center gap-1 rounded-lg sm:rounded-xl border px-2 py-0.5 text-[11px] sm:text-xs font-bold ${game.badgeClass}`}
+                          className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs font-bold ${game.badgeClass}`}
                         >
-                          <Star className="h-3 w-3 sm:h-3.5 sm:w-3.5 fill-amber-400 text-amber-500" />
+                          <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
                           {stars}/{maxLevel * 3}
                         </span>
-                        <span className="text-[11px] sm:text-xs font-bold text-stone-500">
-                          Lv {prog.highestUnlocked}/{maxLevel}
+                        <span className="text-xs font-bold text-stone-500">
+                          Level {prog.highestUnlocked}/{maxLevel}
                         </span>
                       </div>
                     </div>
 
-                    <h3 className="mt-2.5 sm:mt-3 font-display text-base sm:text-xl font-bold text-slate-800 leading-snug">
+                    <h3 className="mt-3 font-display text-xl font-bold text-slate-800 leading-snug">
                       {game.title}
                     </h3>
-                    <p className="mt-1 text-xs sm:text-sm font-semibold text-stone-600 leading-relaxed">
+                    <p className="mt-1 text-sm font-semibold text-stone-600 leading-relaxed">
                       {game.desc}
                     </p>
 
@@ -231,7 +224,7 @@ export function HomeScreen({ progress, onOpenRoadmap, onToggleSound }: HomeScree
                       playPop()
                       onOpenRoadmap(game.id)
                     }}
-                    className={`tactile-btn mt-3.5 sm:mt-4 inline-flex w-full items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border-2 border-b-4 px-3 py-2.5 font-display text-sm sm:text-base font-bold text-white cursor-pointer ${game.btnClass}`}
+                    className={`tactile-btn mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-b-4 px-4 py-2.5 font-display text-base font-bold text-white cursor-pointer ${game.btnClass}`}
                   >
                     <Map className="h-4 w-4 shrink-0" />
                     <span>Pilih Level</span>
