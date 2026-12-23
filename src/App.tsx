@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { HomeScreen } from './components/HomeScreen'
 import { LevelRoadmapScreen } from './components/LevelRoadmapScreen'
 import { AnimalSoundGame } from './games/AnimalSoundGame'
@@ -16,9 +16,53 @@ type ScreenState =
   | { view: 'roadmap'; gameId: GameId }
   | { view: 'play'; gameId: GameId; level: number }
 
+interface HistoryPayload {
+  ceriaEduScreen?: ScreenState
+}
+
 export function App() {
   const [screen, setScreen] = useState<ScreenState>({ view: 'home' })
   const [progress, setProgress] = useState<UserProgress>(() => loadProgress())
+  const historyDepthRef = useRef(0)
+
+  useEffect(() => {
+    // Seed initial history entry so hardware/gesture Back returns to previous screen instead of exiting immediately
+    const initial: ScreenState = { view: 'home' }
+    window.history.replaceState({ ceriaEduScreen: initial } satisfies HistoryPayload, '')
+
+    const handlePopState = (event: PopStateEvent) => {
+      const payload = event.state as HistoryPayload | null
+      historyDepthRef.current = Math.max(0, historyDepthRef.current - 1)
+      if (payload?.ceriaEduScreen) {
+        setScreen(payload.ceriaEduScreen)
+      } else {
+        setScreen({ view: 'home' })
+      }
+    }
+
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [])
+
+  const navigatePush = useCallback((next: ScreenState) => {
+    window.history.pushState({ ceriaEduScreen: next } satisfies HistoryPayload, '')
+    historyDepthRef.current += 1
+    setScreen(next)
+  }, [])
+
+  const navigateReplace = useCallback((next: ScreenState) => {
+    window.history.replaceState({ ceriaEduScreen: next } satisfies HistoryPayload, '')
+    setScreen(next)
+  }, [])
+
+  const navigateBack = useCallback((fallback: ScreenState) => {
+    if (historyDepthRef.current > 0) {
+      window.history.back()
+    } else {
+      window.history.replaceState({ ceriaEduScreen: fallback } satisfies HistoryPayload, '')
+      setScreen(fallback)
+    }
+  }, [])
 
   const handleLevelComplete = (gameId: GameId, level: number, starsEarned: number) => {
     setProgress((prev) => recordLevelCompletion(prev, gameId, level, starsEarned))
@@ -26,10 +70,11 @@ export function App() {
 
   const handleNextLevel = (gameId: GameId, currentLevel: number) => {
     if (currentLevel >= getMaxLevel(gameId)) {
-      setScreen({ view: 'roadmap', gameId })
+      navigateBack({ view: 'roadmap', gameId })
       return
     }
-    setScreen({ view: 'play', gameId, level: currentLevel + 1 })
+    // Replace current play entry so pressing Back from any level returns straight to the Roadmap
+    navigateReplace({ view: 'play', gameId, level: currentLevel + 1 })
   }
 
   if (screen.view === 'roadmap') {
@@ -37,8 +82,8 @@ export function App() {
       <LevelRoadmapScreen
         gameId={screen.gameId}
         gameProgress={progress.games[screen.gameId]}
-        onBack={() => setScreen({ view: 'home' })}
-        onSelectLevel={(level) => setScreen({ view: 'play', gameId: screen.gameId, level })}
+        onBack={() => navigateBack({ view: 'home' })}
+        onSelectLevel={(level) => navigatePush({ view: 'play', gameId: screen.gameId, level })}
       />
     )
   }
@@ -47,7 +92,7 @@ export function App() {
     const { gameId, level } = screen
     const sharedProps = {
       level,
-      onBack: () => setScreen({ view: 'roadmap', gameId }),
+      onBack: () => navigateBack({ view: 'roadmap', gameId }),
       onNextLevel: () => handleNextLevel(gameId, level),
       onComplete: (stars: number) => handleLevelComplete(gameId, level, stars),
     }
@@ -73,7 +118,7 @@ export function App() {
   return (
     <HomeScreen
       progress={progress}
-      onOpenRoadmap={(gameId) => setScreen({ view: 'roadmap', gameId })}
+      onOpenRoadmap={(gameId) => navigatePush({ view: 'roadmap', gameId })}
     />
   )
 }
