@@ -1,5 +1,4 @@
 import type {
-  AnimalSoundQuestion,
   CountShapeId,
   CountingLevel,
   Difficulty,
@@ -436,57 +435,6 @@ export function generateSortingLevel(level: number): SortingRound {
   }
 }
 
-interface AnimalSoundEntry {
-  objectId: IllustrationId
-  soundText: string
-  spokenPrompt: string
-}
-
-const ANIMAL_SOUND_BANK: AnimalSoundEntry[] = [
-  { objectId: 'kucing', soundText: 'Suara mengeong lembut', spokenPrompt: 'Hewan berbulu lembut yang suka mengeong' },
-  { objectId: 'sapi', soundText: 'Suara lenguhan panjang', spokenPrompt: 'Hewan ternak penghasil susu segar' },
-  { objectId: 'bebek', soundText: 'Suara kwek-kwek di kolam', spokenPrompt: 'Unggas berparuh lebar yang suka berenang' },
-  { objectId: 'singa', soundText: 'Suara auman menggelegar', spokenPrompt: 'Hewan yang dijuluki raja hutan dengan surai lebat' },
-  { objectId: 'gajah', soundText: 'Suara trompet belalai', spokenPrompt: 'Hewan darat terbesar yang punya belalai panjang' },
-  { objectId: 'ikan', soundText: 'Suara gelembung air', spokenPrompt: 'Hewan bersirip yang berenang di air' },
-  { objectId: 'kelinci', soundText: 'Suara lompatan & cicit halus', spokenPrompt: 'Hewan bertelinga panjang yang suka melompat' },
-  { objectId: 'jerapah', soundText: 'Suara dengungan & kunyahan daun', spokenPrompt: 'Hewan tertinggi dengan leher sangat panjang' },
-  { objectId: 'paus', soundText: 'Suara nyanyian laut dalam', spokenPrompt: 'Mamalia raksasa yang hidup di lautan' },
-  { objectId: 'kurakura', soundText: 'Suara ketukan tempurung', spokenPrompt: 'Hewan berjalan pelan yang memiliki tempurung keras' },
-  { objectId: 'gurita', soundText: 'Suara cipratan air laut', spokenPrompt: 'Hewan laut yang punya delapan lengan' },
-]
-
-export function generateAnimalSoundLevel(level: number): AnimalSoundQuestion[] {
-  const difficulty = getDifficultyForLevel(level)
-  const rand = seededRandom(level * 409 + 29)
-  const questionCount = level <= 15 ? 3 : level <= 35 ? 4 : 5
-  const optionCount = level <= 8 ? 2 : level <= 15 ? 3 : level <= 35 ? 4 : 6
-  const hideSoundText = level >= 36
-
-  const targets = pickShuffled(ANIMAL_SOUND_BANK, questionCount, rand)
-
-  return targets.map((entry, idx) => {
-    const others = ANIMAL_SOUND_BANK.filter((a) => a.objectId !== entry.objectId).map(
-      (a) => a.objectId,
-    )
-    const distractors = pickShuffled(others, optionCount - 1, rand)
-    const options = pickShuffled([entry.objectId, ...distractors], optionCount, rand)
-    const obj = EDU_OBJECTS[entry.objectId]
-
-    return {
-      id: `sound-${level}-${idx}`,
-      difficulty,
-      targetId: entry.objectId,
-      targetName: obj.name,
-      soundText: entry.soundText,
-      spokenPrompt: entry.spokenPrompt,
-      clue: obj.hint,
-      hideSoundText,
-      options,
-    }
-  })
-}
-
 const ALL_ILLUSTRATION_IDS = Object.keys(EDU_OBJECTS) as IllustrationId[]
 
 export function generateMemoryMatchLevel(level: number): MemoryMatchLevel {
@@ -647,14 +595,16 @@ const SHADOW_PLANT_POOL: IllustrationId[] = [
 ]
 
 export function generateLineMatchLevel(level: number): LineMatchLevel {
-  const clamped = Math.max(1, Math.min(10, level))
+  const clamped = Math.max(1, Math.min(50, level))
   const rand = seededRandom(clamped * 719 + 89)
 
-  // Levels 1-3: Matching Count (number <-> count of shapes)
-  if (clamped <= 3) {
-    const countTotal = clamped === 1 ? 4 : clamped === 2 ? 5 : 6
-    const numbers = Array.from({ length: countTotal }, (_, i) => i + 1)
-    const shapes = pickShuffled(COUNT_SHAPES, countTotal, rand)
+  // Zona 1 (Lv 1-15): Matching Count (angka <-> jumlah bentuk geometri)
+  if (clamped <= 15) {
+    const pairCount = clamped <= 5 ? 4 : clamped <= 10 ? 5 : 6
+    const maxNum = clamped <= 5 ? 5 : clamped <= 10 ? 7 : 9
+    const allNums = Array.from({ length: maxNum }, (_, i) => i + 1)
+    const numbers = pickShuffled(allNums, pairCount, rand).sort((a, b) => a - b)
+    const shapes = pickShuffled(COUNT_SHAPES, pairCount, rand)
 
     const pairs: LineMatchPair[] = numbers.map((num, idx) => ({
       id: `cnt-${clamped}-${num}`,
@@ -673,17 +623,13 @@ export function generateLineMatchLevel(level: number): LineMatchLevel {
     }
   }
 
-  // Levels 4-6: Matching Shadow (colored object <-> full black silhouette)
-  if (clamped <= 6) {
-    const pool =
-      clamped === 4
-        ? SHADOW_FRUIT_POOL
-        : clamped === 5
-          ? SHADOW_ANIMAL_POOL
-          : SHADOW_PLANT_POOL
-    const pairCount = clamped === 4 ? 4 : clamped === 5 ? 5 : 6
-    // Always include 'mangga' on Level 4 and Level 6 for variety & familiarity
-    const mustInclude: IllustrationId[] = clamped === 4 || clamped === 6 ? ['mangga'] : []
+  // Zona 2a (Lv 16-25): Matching Shadow (gambar berwarna <-> bayangan hitam pekat)
+  if (clamped <= 25) {
+    const pools = [SHADOW_FRUIT_POOL, SHADOW_ANIMAL_POOL, SHADOW_PLANT_POOL]
+    const pool = pools[(clamped - 16) % pools.length]
+    const pairCount = clamped <= 19 ? 4 : clamped <= 22 ? 5 : 6
+    const includeMangga = pool.includes('mangga')
+    const mustInclude: IllustrationId[] = includeMangga ? ['mangga'] : []
     const restPool = pool.filter((id) => !mustInclude.includes(id))
     const chosen = [...mustInclude, ...pickShuffled(restPool, pairCount - mustInclude.length, rand)]
 
@@ -703,17 +649,16 @@ export function generateLineMatchLevel(level: number): LineMatchLevel {
     }
   }
 
-  // Levels 7-10: Mixed (Matching Count + Matching Shadow on the same board!)
-  const countSpecs: Record<number, { counts: number[]; shadowCount: number }> = {
-    7: { counts: [2, 4, 6], shadowCount: 2 },
-    8: { counts: [3, 5, 7], shadowCount: 3 },
-    9: { counts: [1, 4, 6, 8], shadowCount: 3 },
-    10: { counts: [1, 3, 5, 7, 9], shadowCount: 3 },
-  }
+  // Zona 2b & Zona 3 (Lv 26-50): Campuran Matching Count + Matching Shadow
+  const countQty = clamped <= 35 ? 3 : clamped <= 44 ? 4 : 5
+  const shadowQty = clamped <= 30 ? 2 : 3
+  const maxNum = clamped <= 35 ? 7 : 9
 
-  const spec = countSpecs[clamped] ?? countSpecs[10]
-  const shapes = pickShuffled(COUNT_SHAPES, spec.counts.length, rand)
-  const countPairs: LineMatchPair[] = spec.counts.map((num, idx) => ({
+  const allNums = Array.from({ length: maxNum }, (_, i) => i + 1)
+  const numbers = pickShuffled(allNums, countQty, rand).sort((a, b) => a - b)
+  const shapes = pickShuffled(COUNT_SHAPES, countQty, rand)
+
+  const countPairs: LineMatchPair[] = numbers.map((num, idx) => ({
     id: `mix-cnt-${clamped}-${num}`,
     kind: 'count',
     count: num,
@@ -732,12 +677,16 @@ export function generateLineMatchLevel(level: number): LineMatchLevel {
     'pohon',
     'kelinci',
     'semangka',
+    'wortel',
+    'kaktus',
+    'bebek',
+    'stroberi',
   ]
   const restShadow = mixedShadowPool.filter((id) => id !== 'mangga')
-  const shadowIds: IllustrationId[] = [
-    'mangga',
-    ...pickShuffled(restShadow, Math.max(0, spec.shadowCount - 1), rand),
-  ]
+  const shadowIds: IllustrationId[] =
+    clamped % 2 === 0
+      ? ['mangga', ...pickShuffled(restShadow, Math.max(0, shadowQty - 1), rand)]
+      : pickShuffled(mixedShadowPool, shadowQty, rand)
 
   const shadowPairs: LineMatchPair[] = shadowIds.map((objectId) => ({
     id: `mix-shd-${clamped}-${objectId}`,

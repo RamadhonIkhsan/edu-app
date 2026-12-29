@@ -4,7 +4,6 @@ export type GameId =
   | 'susun-huruf'
   | 'hitung-buah'
   | 'kelompokkan'
-  | 'tebak-suara'
   | 'cocokkan-kartu'
   | 'lengkapi-pola'
   | 'tarik-garis'
@@ -86,18 +85,6 @@ export interface SortingRound {
   }[]
 }
 
-export interface AnimalSoundQuestion {
-  id: string
-  difficulty: Difficulty
-  targetId: IllustrationId
-  targetName: string
-  soundText: string
-  spokenPrompt: string
-  clue: string
-  hideSoundText: boolean
-  options: IllustrationId[]
-}
-
 export interface MemoryMatchLevel {
   level: number
   difficulty: Difficulty
@@ -165,10 +152,9 @@ export const GAME_MAX_LEVELS: Record<GameId, number> = {
   'susun-huruf': 50,
   'hitung-buah': 50,
   kelompokkan: 50,
-  'tebak-suara': 50,
   'cocokkan-kartu': 50,
   'lengkapi-pola': 50,
-  'tarik-garis': 10,
+  'tarik-garis': 50,
 }
 
 export function getMaxLevel(gameId: GameId): number {

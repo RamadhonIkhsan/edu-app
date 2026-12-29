@@ -59,17 +59,6 @@ const ALL_GAMES: GameCardMeta[] = [
     btnClass: 'bg-sky-500 border-sky-700 hover:bg-sky-600',
   },
   {
-    id: 'tebak-suara',
-    title: 'Tebak Suara Hewan',
-    desc: 'Dengarkan suara khas hewan lalu pilih gambar hewan yang cocok.',
-    illustration: 'singa',
-    borderClass: 'border-orange-300',
-    iconBgClass: 'bg-orange-50 border-orange-200',
-    badgeClass: 'bg-orange-50 border-orange-200 text-orange-800',
-    barClass: 'bg-orange-500',
-    btnClass: 'bg-orange-500 border-orange-700 hover:bg-orange-600',
-  },
-  {
     id: 'cocokkan-kartu',
     title: 'Cocokkan Pasangan',
     desc: 'Buka kartu memori dan temukan pasangan gambar atau gambar dan kata.',

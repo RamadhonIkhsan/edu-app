@@ -55,16 +55,6 @@ const GAME_META: Record<
       '3 kategori sekaligus dengan 8–10 kartu objek',
     ],
   },
-  'tebak-suara': {
-    title: 'Tebak Suara Hewan',
-    subtitle: 'Dengarkan suara khas hewan lalu pilih gambarnya',
-    illustration: 'singa',
-    zoneNotes: [
-      '2–3 pilihan gambar hewan dengan teks bunyi suara',
-      '4 pilihan gambar hewan untuk melatih ketelitian',
-      '4–6 pilihan hewan tanpa teks suara (fokus mendengarkan)',
-    ],
-  },
   'cocokkan-kartu': {
     title: 'Cocokkan Pasangan',
     subtitle: 'Buka kartu dan temukan semua pasangan yang cocok',
@@ -90,9 +80,9 @@ const GAME_META: Record<
     subtitle: 'Hubungkan angka dengan jumlah gambar & cocokkan bayangan hitam',
     illustration: 'mangga',
     zoneNotes: [
-      'Matching Count: tarik garis angka 1–6 ke jumlah bentuk yang tepat',
-      'Matching Shadow: cocokkan gambar buah, hewan & tumbuhan ke bayangan hitamnya',
-      'Mode Campuran: gabungkan Matching Count (1–9) + Matching Shadow sekaligus',
+      'Matching Count (Lv 1–15): tarik garis angka 1–9 ke jumlah bentuk yang tepat',
+      'Matching Shadow & Awal Campuran (Lv 16–35): cocokkan bayangan hitam & campuran ringan',
+      'Campuran Penuh (Lv 36–50): gabungkan Matching Count + Matching Shadow hingga 8 pasang',
     ],
   },
 }

@@ -295,6 +295,9 @@ export function WordBuilderGame({
                   id={currentPuzzle.objectId}
                   className="w-24 h-24 sm:w-32 sm:h-32 md:w-36 md:h-36"
                 />
+                <span className="mt-1.5 rounded-xl bg-white/95 border-2 border-[#E5D8BE] px-3 py-0.5 font-display text-base sm:text-lg font-bold tracking-widest text-slate-800 uppercase">
+                  {currentPuzzle.word}
+                </span>
               </div>
 
               <div className="flex flex-col items-stretch md:items-center gap-2 min-w-[120px]">

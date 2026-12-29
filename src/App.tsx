@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { HomeScreen } from './components/HomeScreen'
 import { LevelRoadmapScreen } from './components/LevelRoadmapScreen'
-import { AnimalSoundGame } from './games/AnimalSoundGame'
 import { CategorySortingGame } from './games/CategorySortingGame'
 import { CountingBasketGame } from './games/CountingBasketGame'
 import { LineMatchGame } from './games/LineMatchGame'
@@ -104,8 +103,6 @@ export function App() {
         return <CountingBasketGame {...sharedProps} />
       case 'kelompokkan':
         return <CategorySortingGame {...sharedProps} />
-      case 'tebak-suara':
-        return <AnimalSoundGame {...sharedProps} />
       case 'cocokkan-kartu':
         return <MemoryMatchGame {...sharedProps} />
       case 'lengkapi-pola':

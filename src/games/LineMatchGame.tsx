@@ -422,7 +422,6 @@ export function LineMatchGame({
       <GameHeader
         title="Tarik Garis"
         level={level}
-        maxLevel={10}
         currentStep={matchedIds.length}
         totalSteps={leftItems.length}
         currentStars={currentStars}
@@ -632,7 +631,6 @@ export function LineMatchGame({
         <RoundCompleteModal
           gameTitle="Tarik Garis"
           level={level}
-          maxLevel={10}
           starsEarned={currentStars}
           onNextLevel={onNextLevel}
           onReplay={() => setReplaySeed((prev) => prev + 1)}

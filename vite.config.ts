@@ -22,7 +22,7 @@ export default defineConfig({
         name: 'CeriaEdu — Game Edukasi Interaktif',
         short_name: 'CeriaEdu',
         description:
-          'Kumpulan 7 game edukasi interaktif anak: Susun Huruf, Hitung Buah, Kelompokkan, Tebak Suara Hewan, Cocokkan Pasangan, Lengkapi Pola, dan Tarik Garis.',
+          'Kumpulan 6 game edukasi interaktif anak: Susun Huruf, Hitung Buah, Kelompokkan, Cocokkan Pasangan, Lengkapi Pola, dan Tarik Garis.',
         lang: 'id',
         theme_color: '#FFF9F0',
         background_color: '#FFF9F0',
