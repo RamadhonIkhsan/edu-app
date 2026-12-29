@@ -1,5 +1,10 @@
 import { Download, Share, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import {
+  trackPwaInstalled,
+  trackPwaInstallPromptShown,
+  trackPwaLaunchStandalone,
+} from '../utils/analytics'
 import { playPop } from '../utils/sound'
 
 interface BeforeInstallPromptEvent extends Event {
@@ -32,6 +37,7 @@ export function InstallPwaBanner() {
   useEffect(() => {
     if (isStandaloneMode()) {
       setInstalled(true)
+      trackPwaLaunchStandalone()
       return
     }
 
@@ -42,12 +48,14 @@ export function InstallPwaBanner() {
     const handleBeforeInstall = (e: Event) => {
       e.preventDefault()
       setDeferredPrompt(e as BeforeInstallPromptEvent)
+      trackPwaInstallPromptShown()
     }
 
     const handleInstalled = () => {
       setInstalled(true)
       setDeferredPrompt(null)
       setShowIosTip(false)
+      trackPwaInstalled('appinstalled_event')
     }
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstall)
@@ -68,6 +76,7 @@ export function InstallPwaBanner() {
     const choice = await deferredPrompt.userChoice
     if (choice.outcome === 'accepted') {
       setInstalled(true)
+      trackPwaInstalled('prompt_accepted')
     }
     setDeferredPrompt(null)
   }

@@ -1,5 +1,6 @@
 import { ExternalLink, MessageCircle, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { trackSupportClicked } from '../utils/analytics'
 import { playPop } from '../utils/sound'
 
 const SUPPORT_URL = 'https://trakteer.id/madonisme?quantity=1'
@@ -74,7 +75,10 @@ export function FeedbackFloatingButton() {
               href={SUPPORT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => playPop()}
+              onClick={() => {
+                playPop()
+                trackSupportClicked()
+              }}
               className="tactile-btn mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-orange-500 border-2 border-orange-700 border-b-4 px-5 py-3 font-display text-base font-bold text-white hover:bg-orange-600"
             >
               <span>Traktir Cendol</span>

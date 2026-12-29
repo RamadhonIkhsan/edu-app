@@ -10,6 +10,7 @@ import { PatternSequenceGame } from './games/PatternSequenceGame'
 import { ShapePuzzleGame } from './games/ShapePuzzleGame'
 import { WordBuilderGame } from './games/WordBuilderGame'
 import { getMaxLevel, type GameId, type UserProgress } from './types/game'
+import { trackGameStarted, trackLevelCompleted } from './utils/analytics'
 import { loadProgress, recordLevelCompletion } from './utils/storage'
 
 type ScreenState =
@@ -66,6 +67,7 @@ export function App() {
   }, [])
 
   const handleLevelComplete = (gameId: GameId, level: number, starsEarned: number) => {
+    trackLevelCompleted(gameId, level, starsEarned)
     setProgress((prev) => recordLevelCompletion(prev, gameId, level, starsEarned))
   }
 
@@ -74,6 +76,7 @@ export function App() {
       navigateBack({ view: 'roadmap', gameId })
       return
     }
+    trackGameStarted(gameId, currentLevel + 1)
     // Replace current play entry so pressing Back from any level returns straight to the Roadmap
     navigateReplace({ view: 'play', gameId, level: currentLevel + 1 })
   }
@@ -84,7 +87,10 @@ export function App() {
         gameId={screen.gameId}
         gameProgress={progress.games[screen.gameId]}
         onBack={() => navigateBack({ view: 'home' })}
-        onSelectLevel={(level) => navigatePush({ view: 'play', gameId: screen.gameId, level })}
+        onSelectLevel={(level) => {
+          trackGameStarted(screen.gameId, level)
+          navigatePush({ view: 'play', gameId: screen.gameId, level })
+        }}
       />
     )
   }
