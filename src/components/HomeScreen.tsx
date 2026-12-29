@@ -2,6 +2,7 @@ import { Map, Star } from 'lucide-react'
 import { getMaxLevel, type GameId, type IllustrationId, type UserProgress } from '../types/game'
 import { playPop } from '../utils/sound'
 import { computeGameStars } from '../utils/storage'
+import { FeedbackFloatingButton } from './FeedbackFloatingButton'
 import { InstallPwaBanner } from './InstallPwaBanner'
 import { ObjectIllustration } from './ObjectIllustration'
 
@@ -208,6 +209,8 @@ export function HomeScreen({ progress, onOpenRoadmap }: HomeScreenProps) {
           </div>
         </section>
       </main>
+
+      <FeedbackFloatingButton />
     </div>
   )
 }

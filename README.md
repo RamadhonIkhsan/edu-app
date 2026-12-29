@@ -1,6 +1,6 @@
 # CeriaEdu — Kumpulan Game Edukasi Mobile (PWA & APK)
 
-Aplikasi game edukasi anak berbasis **React + Vite + Tailwind CSS + PWA + Capacitor Android** yang dapat di-deploy gratis di **Netlify / Vercel / Cloudflare Pages** dan langsung di-install di HP (Android & iOS) serta dimainkan **offline**.
+Aplikasi game edukasi anak berbasis **React + Vite + Tailwind CSS + PWA + Capacitor Android** yang dapat di-deploy gratis di **Netlify / Vercel / Cloudflare Pages** dan langsung di-install di HP (Android & iOS).
 
 ## 6 Game Edukasi Interaktif (Semua Level 1–50)
 

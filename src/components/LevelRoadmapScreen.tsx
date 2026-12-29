@@ -7,6 +7,7 @@ import {
 } from '../types/game'
 import { playPop } from '../utils/sound'
 import { computeGameStars } from '../utils/storage'
+import { FeedbackFloatingButton } from './FeedbackFloatingButton'
 import { ObjectIllustration } from './ObjectIllustration'
 
 interface LevelRoadmapScreenProps {
@@ -331,6 +332,8 @@ export function LevelRoadmapScreen({
           )
         })}
       </main>
+
+      <FeedbackFloatingButton />
     </div>
   )
 }

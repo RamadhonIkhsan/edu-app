@@ -84,7 +84,7 @@ export function InstallPwaBanner() {
           </p>
           <p className="text-xs font-semibold text-stone-600">
             {deferredPrompt
-              ? 'Bisa dibuka layar penuh dan dimainkan tanpa internet (offline).'
+              ? 'Install aplikasi di HP.'
               : 'Ketuk ikon Bagikan di Safari, lalu pilih "Tambah ke Layar Utama".'}
           </p>
         </div>
