@@ -20,7 +20,7 @@ function getAudioContext(): AudioContext | null {
 function getClickAudio(): HTMLAudioElement | null {
   if (typeof window === 'undefined') return null
   if (!clickAudioTemplate) {
-    clickAudioTemplate = new Audio('/sfx-button-click.mp3')
+    clickAudioTemplate = new Audio(`${import.meta.env.BASE_URL}sfx-button-click.mp3`)
     clickAudioTemplate.preload = 'auto'
   }
   return clickAudioTemplate
