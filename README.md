@@ -2,7 +2,7 @@
 
 Aplikasi game edukasi anak berbasis **React + Vite + Tailwind CSS + PWA + Capacitor Android** yang dapat di-deploy gratis di **Netlify / Vercel / Cloudflare Pages** dan langsung di-install di HP (Android & iOS).
 
-## 6 Game Edukasi Interaktif (Semua Level 1–50)
+## 8 Game Edukasi Interaktif (Semua Level 1–50)
 
 1. **Susun Huruf** (Level 1–50): Drag & drop kartu huruf membentuk nama hewan/tumbuhan/buah di sebelahnya.
 2. **Hitung Buah** (Level 1–50): Tarik buah ke keranjang sesuai target angka, penjumlahan, hingga pengurangan.
@@ -10,6 +10,8 @@ Aplikasi game edukasi anak berbasis **React + Vite + Tailwind CSS + PWA + Capaci
 4. **Cocokkan Pasangan** (Level 1–50): Permainan kartu memori gambar ↔ gambar dan gambar ↔ kata.
 5. **Lengkapi Pola** (Level 1–50): Lengkapi urutan pola logika visual.
 6. **Tarik Garis** (Level 1–50): Matching Count (angka ↔ jumlah bentuk), Matching Shadow (gambar ↔ bayangan hitam pekat), dan Campuran.
+7. **Puzzle Bentuk** (Level 1–50): Drag & drop potongan bentuk geometri ke siluet rumah, roket, kapal, robot, istana, dan lainnya.
+8. **Mewarnai Angka** (Level 1–50): Warnai bidang gambar sesuai nomor warna (hingga mode penjumlahan kecil di level tinggi).
 
 ## Cara Deploy Gratis ke Netlify (PWA Installable di HP)
 

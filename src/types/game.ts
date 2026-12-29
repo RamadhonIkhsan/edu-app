@@ -7,6 +7,8 @@ export type GameId =
   | 'cocokkan-kartu'
   | 'lengkapi-pola'
   | 'tarik-garis'
+  | 'puzzle-bentuk'
+  | 'mewarnai-angka'
 
 export type ObjectCategory = 'hewan' | 'tumbuhan' | 'buah' | 'sayur'
 export type HabitatType = 'darat' | 'air'
@@ -134,6 +136,58 @@ export interface LineMatchLevel {
   pairs: LineMatchPair[]
 }
 
+export type PuzzleShapeKind =
+  | 'rect'
+  | 'triangle'
+  | 'circle'
+  | 'semicircle'
+  | 'diamond'
+  | 'trapezoid'
+
+export interface ShapePuzzlePiece {
+  id: string
+  kind: PuzzleShapeKind
+  x: number
+  y: number
+  w: number
+  h: number
+  color: string
+  stroke: string
+  label: string
+}
+
+export interface ShapePuzzleLevel {
+  level: number
+  title: string
+  hintColor: boolean
+  pieces: ShapePuzzlePiece[]
+  distractors: ShapePuzzlePiece[]
+}
+
+export interface ColoringPaletteEntry {
+  num: number
+  name: string
+  hex: string
+  stroke: string
+}
+
+export interface ColoringRegion {
+  id: string
+  path: string
+  labelX: number
+  labelY: number
+  colorNum: number
+  displayLabel: string
+}
+
+export interface ColorByNumberLevel {
+  level: number
+  title: string
+  mathMode: boolean
+  palette: ColoringPaletteEntry[]
+  regions: ColoringRegion[]
+}
+
 export interface GameLevelProgress {
   highestUnlocked: number
   /** Best star count (1-3) recorded for each completed level number (1-50) */
@@ -155,6 +209,8 @@ export const GAME_MAX_LEVELS: Record<GameId, number> = {
   'cocokkan-kartu': 50,
   'lengkapi-pola': 50,
   'tarik-garis': 50,
+  'puzzle-bentuk': 50,
+  'mewarnai-angka': 50,
 }
 
 export function getMaxLevel(gameId: GameId): number {

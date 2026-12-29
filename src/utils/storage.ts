@@ -25,6 +25,8 @@ export function createDefaultProgress(): UserProgress {
       'cocokkan-kartu': createEmptyGameProgress(),
       'lengkapi-pola': createEmptyGameProgress(),
       'tarik-garis': createEmptyGameProgress(),
+      'puzzle-bentuk': createEmptyGameProgress(),
+      'mewarnai-angka': createEmptyGameProgress(),
     },
   }
 }
@@ -73,6 +75,8 @@ export function loadProgress(): UserProgress {
       'cocokkan-kartu': sanitizeGameProgress('cocokkan-kartu', parsed.games?.['cocokkan-kartu']),
       'lengkapi-pola': sanitizeGameProgress('lengkapi-pola', parsed.games?.['lengkapi-pola']),
       'tarik-garis': sanitizeGameProgress('tarik-garis', parsed.games?.['tarik-garis']),
+      'puzzle-bentuk': sanitizeGameProgress('puzzle-bentuk', parsed.games?.['puzzle-bentuk']),
+      'mewarnai-angka': sanitizeGameProgress('mewarnai-angka', parsed.games?.['mewarnai-angka']),
     }
 
     return {

@@ -86,6 +86,26 @@ const GAME_META: Record<
       'Campuran Penuh (Lv 36–50): gabungkan Matching Count + Matching Shadow hingga 8 pasang',
     ],
   },
+  'puzzle-bentuk': {
+    title: 'Puzzle Bentuk',
+    subtitle: 'Pasang potongan bentuk geometri ke bayangan yang cocok',
+    illustration: 'pohon',
+    zoneNotes: [
+      '2–3 potongan bentuk dasar dengan petunjuk warna tipis',
+      '4 potongan bentuk gabungan (roket, kereta, robot) + 1 pengecoh',
+      '5–6 potongan bentuk kompleks tanpa petunjuk warna + 2 pengecoh',
+    ],
+  },
+  'mewarnai-angka': {
+    title: 'Mewarnai Angka',
+    subtitle: 'Warnai setiap bidang gambar sesuai nomor warna',
+    illustration: 'jamur',
+    zoneNotes: [
+      '4 bidang besar dengan angka langsung (3–4 warna)',
+      '5–6 bidang lebih detail (kupu-kupu, kapal, bunga matahari)',
+      'Mode Hitung + Warna: pecahkan penjumlahan kecil untuk tahu warnanya',
+    ],
+  },
 }
 
 const ZONES_50 = [

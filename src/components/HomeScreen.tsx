@@ -93,6 +93,28 @@ const ALL_GAMES: GameCardMeta[] = [
     barClass: 'bg-teal-500',
     btnClass: 'bg-teal-500 border-teal-700 hover:bg-teal-600',
   },
+  {
+    id: 'puzzle-bentuk',
+    title: 'Puzzle Bentuk',
+    desc: 'Seret potongan bentuk warna-warni ke siluet rumah, roket, kapal, dan lainnya.',
+    illustration: 'pohon',
+    borderClass: 'border-violet-300',
+    iconBgClass: 'bg-violet-50 border-violet-200',
+    badgeClass: 'bg-violet-50 border-violet-200 text-violet-800',
+    barClass: 'bg-violet-500',
+    btnClass: 'bg-violet-500 border-violet-700 hover:bg-violet-600',
+  },
+  {
+    id: 'mewarnai-angka',
+    title: 'Mewarnai Angka',
+    desc: 'Pilih kuas warna sesuai nomor atau hitungan kecil lalu warnai gambar hingga penuh.',
+    illustration: 'jamur',
+    borderClass: 'border-pink-300',
+    iconBgClass: 'bg-pink-50 border-pink-200',
+    badgeClass: 'bg-pink-50 border-pink-200 text-pink-800',
+    barClass: 'bg-pink-500',
+    btnClass: 'bg-pink-500 border-pink-700 hover:bg-pink-600',
+  },
 ]
 
 export function HomeScreen({ progress, onOpenRoadmap }: HomeScreenProps) {

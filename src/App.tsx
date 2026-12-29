@@ -2,10 +2,12 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { HomeScreen } from './components/HomeScreen'
 import { LevelRoadmapScreen } from './components/LevelRoadmapScreen'
 import { CategorySortingGame } from './games/CategorySortingGame'
+import { ColorByNumberGame } from './games/ColorByNumberGame'
 import { CountingBasketGame } from './games/CountingBasketGame'
 import { LineMatchGame } from './games/LineMatchGame'
 import { MemoryMatchGame } from './games/MemoryMatchGame'
 import { PatternSequenceGame } from './games/PatternSequenceGame'
+import { ShapePuzzleGame } from './games/ShapePuzzleGame'
 import { WordBuilderGame } from './games/WordBuilderGame'
 import { getMaxLevel, type GameId, type UserProgress } from './types/game'
 import { loadProgress, recordLevelCompletion } from './utils/storage'
@@ -109,6 +111,10 @@ export function App() {
         return <PatternSequenceGame {...sharedProps} />
       case 'tarik-garis':
         return <LineMatchGame {...sharedProps} />
+      case 'puzzle-bentuk':
+        return <ShapePuzzleGame {...sharedProps} />
+      case 'mewarnai-angka':
+        return <ColorByNumberGame {...sharedProps} />
     }
   }
 
